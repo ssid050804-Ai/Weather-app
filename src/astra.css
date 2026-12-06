@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+:root{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;color:#f7f4ed;background:#0a1215;font-synthesis:none;-webkit-font-smoothing:antialiased;--font-display:'Instrument Serif','Iowan Old Style','Baskerville',Georgia,serif;--font-body:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;--phone-height:min(932px,calc(100dvh - 32px));--phone-width:min(430px,calc((100dvh - 32px)*.4615));--ease:cubic-bezier(.18,.85,.25,1);color-scheme:dark}
+*{box-sizing:border-box}html,body,#root{margin:0;width:100%;height:100%;overflow:hidden}body{overscroll-behavior:none}button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default;opacity:.35}button{border:0;background:none}input,textarea,select{color:inherit;min-width:0}a{color:inherit}h1,h2,h3,p{margin:0}button:focus-visible,a:focus-visible{outline:2px solid #eee5c8;outline-offset:4px}input:focus-visible,textarea:focus-visible{outline:1px solid #ede5cf;outline-offset:3px}button, a{touch-action:manipulation}button{min-height:44px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}::selection{background:#d0b7895e;color:white}
+.astra-desktop{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100dvh;overflow:clip;background:#000000}.astra-desktop::before{content:'';position:absolute;z-index:-2;inset:-10%;background:linear-gradient(#061219bb,#040d12c4),var(--desktop-image) center 44%/cover;filter:blur(26px);transition:background 2s ease;transform:scale(1.1)}.astra-desktop::after{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at center,transparent 15%,#02090b63 80%)}
+.astra-app{position:relative;isolation:isolate;width:var(--phone-width);min-width:min(350px,var(--phone-width));height:var(--phone-height);border-radius:42px;overflow:hidden;background:#0a0a0a;box-shadow:0 0 0 1px #c4c5b75c,0 0 0 5px #0d0d0df0,0 0 0 6px #7d85854d,0 30px 95px #0009;--ui-glass:#26302c50;--ui-accent:#f3e9d0;--ui-text:#fcf9f0;--safe-top:12px;--safe-bottom:12px;color:var(--ui-text)}
+.astra-app.atmosphere-sol{--ui-glass:#64482a61;--ui-accent:#ffe1a7;--ui-text:#fff8e8}.astra-app.atmosphere-luna{--ui-glass:#151f416b;--ui-accent:#b9cffb;--ui-text:#eef3ff}.astra-app.atmosphere-mist{--ui-glass:#52606360;--ui-accent:#deebe9;--ui-text:#f4f7f6}.astra-app.atmosphere-forest{--ui-glass:#1a3c2c6b;--ui-accent:#c7d9ad;--ui-text:#f0f4e9}.astra-app.atmosphere-aurora{--ui-glass:#3c315c62;--ui-accent:#d6c6fd;--ui-text:#f5f0ff}
+.astra-content{position:absolute;inset:0;outline:none}.astra-screen{position:absolute;inset:0;scrollbar-width:none;overscroll-behavior-y:contain;animation:screen-emerge .65s var(--ease) both}.screen-scroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-padding-top:85px;scroll-padding-bottom:115px}.screen-scroll::-webkit-scrollbar,.world-reel::-webkit-scrollbar{display:none}.astra-skip{position:absolute;z-index:30;top:10px;left:20px;transform:translateY(-150%);background:#173b3b;padding:10px;border-radius:8px}.astra-skip:focus{transform:none}
+.astra-toolbar{position:absolute;z-index:7;top:var(--safe-top);left:25px;right:20px;height:44px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}.astra-toolbar button{pointer-events:auto}.astra-brand{font-family:var(--font-display);font-size:24px;letter-spacing:-.4px;display:flex;align-items:center;gap:7px;text-shadow:0 2px 15px #0007;padding:0 5px 0 0}.astra-brand>span{font-family:Georgia,serif;font-size:21px;font-weight:400}.toolbar-actions{display:flex;gap:3px;align-items:center}.round-control{display:inline-grid;place-items:center;width:44px;height:44px;min-width:44px;border-radius:50%;border:1px solid #ffffff26;background:var(--ui-glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #ffffff12;transition:background .3s,transform .4s var(--ease)}.motion-control{border:0;box-shadow:none;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;opacity:.85}.round-control:active{transform:scale(.92)}
+.home-screen{min-height:100%;padding:calc(var(--safe-top) + 71px) 28px calc(var(--safe-bottom) + 104px);display:flex;flex-direction:column;position:relative}.home-intro{text-shadow:0 2px 24px #03101666}.greeting{font-family:var(--font-display);font-size:24px;line-height:1.1;margin-bottom:9px}.home-intro h1{font-family:var(--font-display);font-size:clamp(39px,5vh,49px);font-weight:400;line-height:.99;letter-spacing:-1.35px;animation:type-emerge .9s var(--ease) both}.home-intro h1 span{display:block}.home-location{display:flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.12px;padding:10px 0 0;min-height:32px;max-width:100%;margin-top:7px}.home-location span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.home-location svg{flex-shrink:0}.home-date{font-size:10px;opacity:.76;letter-spacing:.15px;margin-top:2px}.weather-peek{display:flex;align-items:center;align-self:flex-start;gap:14px;margin-top:24px;text-align:left;padding:0;text-shadow:0 2px 30px #00101577;max-width:100%}.home-temperature{font-size:69px;font-weight:300;letter-spacing:-5px;line-height:1}.weather-peek-detail{display:flex;flex-direction:column;gap:5px;max-width:150px}.weather-peek-detail>span{font-size:11px;line-height:1.2}.weather-peek-detail small{font-size:9px;opacity:.76;white-space:pre}.weather-peek-detail svg{margin-bottom:1px;color:#fce7b8;filter:drop-shadow(0 0 10px #eedb754c)}.weather-awakening{animation:weather-awaken 2.8s ease infinite}.home-status{text-align:left;font-size:10px;line-height:1.5;max-width:230px;padding:8px 0;color:#ffecd1}.home-stillness{align-self:flex-end;margin-top:auto;padding:40px 0 32px;text-align:right;max-width:230px;text-shadow:0 2px 17px #000}.fine-line{display:block;height:1px;width:28px;background:#fff9;margin:0 0 13px auto}.home-stillness p{font-family:var(--font-display);font-size:21px;line-height:1.15;color:#fff8eb}.home-stillness p span{display:block}.home-bottom{display:flex;justify-content:space-between;align-items:end;gap:10px}.world-caption small{font-size:7px;letter-spacing:1.8px;opacity:.7}.world-caption button{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:26px;padding:2px 0;min-height:35px}.forecast-trigger{width:46px;height:46px}.home-scroll-hint{position:absolute;bottom:calc(var(--safe-bottom) + 75px);left:calc(50% - 22px);width:44px;opacity:.65}.home-afterglow{position:relative;padding:70px 30px 150px;background:linear-gradient(transparent,#0912118c 20%,#091211cb);min-height:70%;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}.eyebrow{display:block;font-size:8px;letter-spacing:1.7px;line-height:1.5;color:#f1eee4b8}.home-afterglow h2{font-family:var(--font-display);font-weight:400;font-size:37px;line-height:1.1;letter-spacing:-.6px;margin:22px 0}.home-afterglow p{font-size:12px;line-height:1.9;opacity:.74}.home-afterglow button{display:flex;justify-content:space-between;width:100%;border-bottom:1px solid #fff3;padding:17px 0;font-size:13px;margin-top:10px}.home-afterglow>small{display:block;font-size:10px;line-height:1.8;color:#e7ece5a3;margin-top:40px}
+.astra-island{position:absolute;z-index:9;bottom:var(--safe-bottom);left:18px;right:18px;height:67px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;border:1px solid #fff5;border-radius:35px;background:linear-gradient(140deg,#eee8d129,#8d938822),var(--ui-glass);backdrop-filter:blur(30px) saturate(1.2);-webkit-backdrop-filter:blur(30px) saturate(1.2);box-shadow:inset 0 1px 1px #fff3,0 10px 28px #0005;transition:background 1.4s ease,transform .5s var(--ease)}.astra-island button{min-width:0;padding:7px 0 6px;min-height:57px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#eceee3b0;transition:color .4s ease,transform .45s var(--ease)}.astra-island button>span{font-size:8px;line-height:1;letter-spacing:.08px}.astra-island button svg{transition:transform .6s var(--ease),filter .6s ease;position:relative}.astra-island button[aria-current]{color:#fffdf3}.astra-island button[aria-current] svg{filter:drop-shadow(0 0 7px #f9e8ae99);transform:translateY(-1px)}.astra-island button:active svg{transform:scale(.84)}.island-selection{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/5);background:radial-gradient(ellipse at 50% 37%,#fffbe832,transparent 75%);border-radius:30px;transform:translateX(calc(var(--nav-index)*100%));transition:transform .65s cubic-bezier(.18,1.2,.35,1),background 1.5s ease}.astra-island:has(button:active){transform:scale(1.016)}
+.screen-intro{padding:calc(var(--safe-top) + 74px) 28px 0;text-shadow:0 2px 28px #001410aa}.screen-intro h1{font-family:var(--font-display);font-size:39px;font-weight:400;line-height:1.02;letter-spacing:-.8px;margin:16px 0 12px}.screen-intro h1 em{font-weight:400;color:#f4f0e4e0}.screen-intro p{font-size:11px;opacity:.8}.explore-screen{padding-bottom:calc(var(--safe-bottom) + 98px);background:linear-gradient(#0a161221,#081310a6)}.mood-filter{display:flex;gap:7px;margin:17px 26px 13px}.mood-filter button{font-size:10px;padding:0 16px;border-radius:23px;color:#f6f3e1b5;border:1px solid transparent}.mood-filter button[aria-pressed=true]{background:#fdf9e71b;border-color:#fff3;color:#fff}.world-reel{position:relative;display:flex;gap:15px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 27px;scroll-padding-inline:27px;overscroll-behavior-x:contain}.world-stop{position:relative;flex:0 0 88%;height:clamp(340px,48dvh,460px);border-radius:16px;overflow:hidden;scroll-snap-align:center;text-align:left;padding:0;isolation:isolate;box-shadow:inset 0 0 0 1px #fff3}.world-stop img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;transition:transform 1.5s var(--ease)}.world-stop::after{content:'';position:absolute;inset:0;background:linear-gradient(#06151826,transparent 30%,#05121bdd 100%);z-index:0}.world-stop-number{position:absolute;z-index:1;top:18px;left:19px;font-size:8px;letter-spacing:2px;opacity:.8}.world-stop-text{position:absolute;z-index:1;bottom:24px;left:21px;right:21px;display:flex;flex-direction:column;gap:8px}.world-stop-text small{font-size:7px;letter-spacing:1.2px}.world-stop-text strong{font-family:var(--font-display);font-weight:400;font-size:39px;line-height:1}.world-stop-text>span{font-size:11px;opacity:.82;max-width:160px;line-height:1.5}.world-stop-text>i{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:42px;height:42px;border:1px solid #fff5;border-radius:50%;background:#ffffff12;backdrop-filter:blur(15px)}.reel-controls{display:flex;align-items:center;justify-content:space-between;margin:12px 28px 0}.reel-controls>span{font-size:9px;letter-spacing:1.4px;display:flex;align-items:center;gap:11px}.reel-controls i{height:1px;width:34px;background:#fff5}.reel-controls .round-control{background:transparent;border-color:transparent;box-shadow:none}.follow-weather{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;margin:0 auto;padding:4px 14px;min-height:44px}.explore-note{text-align:center;font-size:9px;color:#fff9;line-height:1.8;margin:9px 23px 6px}
+.focus-wrapper,.journal-wrapper{padding-top:calc(var(--safe-top) + 56px)}.focus-wrapper{background:linear-gradient(#06150e20,#07190e60)}.focus-wrapper .focus-screen{min-height:100%;padding-bottom:calc(var(--safe-bottom) + 105px)}.journal-wrapper{background:linear-gradient(#0c141330,#080e0cb0)}.sound-error{position:absolute;bottom:92px;left:30px;right:30px;color:#ffe6b5;font-size:11px;text-align:center}.you-screen{padding:calc(var(--safe-top) + 74px) 25px calc(var(--safe-bottom) + 110px);background:linear-gradient(#08131416,#0713108c 40%,#070e12a6)}.you-intro{text-align:center}.you-emblem{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;border:1px solid #fff6;background:var(--ui-glass);backdrop-filter:blur(12px);font-family:Georgia,serif;font-size:35px;box-shadow:0 0 40px #dacb7c18;margin:3px auto 24px}.you-intro .eyebrow{font-size:7px;letter-spacing:1.4px}.you-intro h1{font-family:var(--font-display);font-size:41px;font-weight:400;letter-spacing:-.8px;margin:12px 0 10px}.you-intro p{font-size:11px;opacity:.73}.you-stats{display:flex;justify-content:space-around;text-align:center;margin:33px -2px 30px}.you-stats>div{flex:1}.you-stats strong{display:block;font-size:24px;font-weight:300;letter-spacing:-.6px;font-variant-numeric:tabular-nums}.you-stats span{font-size:8px;opacity:.68;display:block;margin-top:6px}.you-settings{padding:0 12px;border:1px solid #fff2;border-radius:20px;background:var(--ui-glass);backdrop-filter:blur(23px);-webkit-backdrop-filter:blur(23px);box-shadow:inset 0 1px 0 #fff1;transition:background 1.4s ease}.setting-row{display:flex;align-items:center;width:100%;min-height:73px;gap:11px;padding:12px 0;border-bottom:1px solid #fff2;text-align:left}.setting-row:last-child{border-bottom:0}.setting-symbol{display:grid;place-items:center;flex-shrink:0;width:33px;height:33px;border-radius:50%;background:#fff1;color:#f4f1e3}.setting-row>span:nth-child(2){font-size:11px;flex:1;min-width:0}.setting-row small{display:block;font-size:8px;margin-top:5px;opacity:.65;line-height:1.4}.setting-row>svg{opacity:.66;transition:transform .4s}.chevron-open{transform:rotate(90deg)}.toggle{display:block;position:relative;width:31px;height:19px;border:1px solid #fff3;border-radius:14px;background:#fff1;flex-shrink:0}.toggle i{position:absolute;top:3px;left:3px;width:11px;height:11px;background:#eee8d8a8;border-radius:50%;transition:transform .4s var(--ease),background .4s}.toggle.is-on{background:#cedac93c;border-color:#e6efda88}.toggle.is-on i{transform:translateX(12px);background:#f8f6dd}.temperature-toggle{display:flex}.temperature-toggle button{width:37px;min-height:44px;font-size:12px;opacity:.5;border-radius:12px}.temperature-toggle button[aria-pressed=true]{background:#fff1;opacity:1}.volume-setting{display:flex;align-items:center;gap:12px;font-size:9px;min-height:52px;border-bottom:1px solid #fff2}.volume-setting input{width:100%;height:44px;accent-color:var(--ui-accent)}.settings-error{font-size:10px;padding:10px 0;line-height:1.5}.atmosphere-options{padding:4px 0 12px;display:flex;flex-direction:column;gap:7px}.space-option{display:flex;align-items:center;justify-content:space-between;min-height:62px;border:1px solid #fff3;border-radius:12px;padding:10px 13px;text-align:left;background:linear-gradient(90deg,#142020cf,#14202070),var(--space-image) center 49%/cover;transition:border-color .4s,filter .4s}.space-option>span:first-child{font-size:12px}.space-option small{display:block;font-size:8px;margin-top:4px;opacity:.78}.space-option[aria-pressed=true]{border-color:var(--ui-accent);box-shadow:inset 0 0 0 1px #fff1}.space-dot{width:11px;height:11px;border:1px solid #fff8;border-radius:50%}.you-privacy{text-align:center;font-size:9px;line-height:1.8;color:#f3f0e398;margin:22px 6px}.you-signoff{text-align:center;margin:40px 0 12px}.you-signoff>span{font-family:var(--font-display);font-size:30px;line-height:1.1}.you-signoff small{display:block;font-size:7px;letter-spacing:2px;margin-top:27px;opacity:.58}
+.astra-toast{position:absolute;z-index:30;bottom:calc(var(--safe-bottom) + 84px);left:22px;right:22px;padding:13px 16px;border:1px solid #fff3;border-radius:16px;background:#112221e8;backdrop-filter:blur(25px);color:#f4f1e6;font-size:11px;line-height:1.6;display:flex;align-items:center;gap:9px;animation:screen-emerge .5s var(--ease)}.astra-toast svg{flex-shrink:0}.desktop-signature,.desktop-poem{position:absolute;color:#ecece0c2;pointer-events:none}.desktop-signature{left:max(45px,calc(50% - 470px));top:24%;display:flex;flex-direction:column}.desktop-signature .astra-star{font-size:38px;font-family:Georgia,serif}.desktop-signature>span:nth-child(2){font-family:var(--font-display);font-size:48px;line-height:1;margin-top:6px}.desktop-signature p{font-family:var(--font-display);font-size:25px;line-height:1.15;margin-top:36px}.desktop-signature small{font-size:7px;letter-spacing:2px;opacity:.52;margin-top:36px}.desktop-poem{right:max(45px,calc(50% - 500px));top:62%;max-width:195px}.desktop-poem>span{font-family:var(--font-display);font-size:38px}.desktop-poem p{font-size:11px;line-height:1.8;margin-top:10px;opacity:.75;max-width:135px}.desktop-poem i{display:block;background:#fff5;height:1px;width:35px;margin:25px 0}.desktop-poem small{font-size:7px;letter-spacing:1.8px;line-height:2;opacity:.6}
+.astra-app .location-search{max-width:var(--phone-width)}
+@keyframes screen-emerge{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes type-emerge{from{opacity:0;transform:translateY(7px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes weather-awaken{0%,100%{opacity:.48}50%{opacity:1}}
+.astra-still *{scroll-behavior:auto!important;animation:none!important;transition:none!important}.astra-still .world-stage{transform:none!important}
+.astra-toolbar { transform:translateY(calc(-1 * var(--toolbar-scroll,0px))); }
+.astra-toolbar.toolbar-hidden { visibility:hidden; pointer-events:none; }
+.astra-toolbar.toolbar-hidden button { pointer-events:none; }
+.astra-island {
+  border-color: #ffffff52;
+  background: linear-gradient(145deg, #ffffff22, #ffffff08), #31526288;
+  box-shadow: inset 0 1px 0 #ffffff42, 0 14px 32px #00000020;
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+}
+.astra-island button[aria-current] { text-shadow: 0 0 14px #fff9; }
+.astra-island button[aria-current]::after { content: ''; position: absolute; left: 25%; right: 25%; bottom: 4px; height: 2px; border-radius: 999px; background: var(--ui-accent); box-shadow: 0 0 10px var(--ui-accent); opacity: .8; }
+@media(hover:hover){.round-control:hover{background:#fff3;transform:translateY(-1px)}.astra-island button:hover{color:#fff;transform:translateY(-2px)}.world-stop:hover img{transform:scale(1.035)}.setting-row:hover{color:#fff}.space-option:hover{filter:brightness(1.1)}}
+@media(max-width:1050px){.desktop-signature,.desktop-poem{display:none}}
+@media(max-width:600px){:root{--phone-width:100vw;--phone-height:100dvh}.astra-app{width:100%;min-width:0;height:100dvh;border-radius:0;box-shadow:none;--safe-top:max(env(safe-area-inset-top),13px);--safe-bottom:max(env(safe-area-inset-bottom),14px)}.astra-desktop::before,.astra-desktop::after{display:none}.astra-app .location-search{max-width:100vw}.home-intro h1{font-size:47px}}
+@media(max-height:740px){.home-screen{padding-top:calc(var(--safe-top) + 57px)}.home-intro h1{font-size:39px}.greeting{font-size:21px}.weather-peek{margin-top:17px}.home-temperature{font-size:59px}.home-stillness{padding-top:30px;padding-bottom:22px}.home-stillness p{font-size:18px}.world-caption small{font-size:6px}.world-caption button{font-size:23px}.screen-intro{padding-top:calc(var(--safe-top) + 61px)}.screen-intro h1{font-size:35px}.world-stop{height:340px}.you-screen{padding-top:calc(var(--safe-top) + 64px)}}
+@media(max-width:365px){.home-screen{padding-left:23px;padding-right:23px}.home-intro h1{font-size:40px}.astra-toolbar{left:22px;right:17px}.astra-island{left:12px;right:12px}.you-screen{padding-left:20px;padding-right:20px}.setting-row{gap:9px}.temperature-toggle button{width:31px}}
+.journal-wrapper .journal-screen{padding:21px 27px calc(var(--safe-bottom) + 110px)}.journal-wrapper .journal-heading h1,.journal-wrapper .journal-empty h2,.journal-wrapper .journal-entry h2{font-family:var(--font-display)}.journal-wrapper .journal-editor textarea{font-size:16px}.journal-wrapper .journal-title-input{font-family:var(--font-display)!important}.astra-app .weather-sheet h2,.astra-app .weather-sheet h3{font-family:var(--font-display)}.weather-sheet .ws-spinning{animation:weather-awaken 2s ease-in-out infinite}
+@media(max-width:600px){.astra-app .location-search{max-width:100vw}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.world-stage{transform:none!important}}
+.astra-app { --ui-stroke: #ffffff38; --ui-highlight: #ffffff18; }
+.astra-app[data-world="spring"] { --ui-accent: #ffe2a0; --world-glow: #ffd27a; }
+.astra-app[data-world="summer"] { --ui-accent: #c7e8c4; --world-glow: #bce7c6; }
+.astra-app[data-world="autumn"] { --ui-accent: #d9dce2; --world-glow: #bec7d2; }
+.astra-app[data-world="rain"] { --ui-accent: #a9e0e5; --world-glow: #83d6d2; }
+.astra-app[data-world="winter"] { --ui-accent: #d8e9ff; --world-glow: #b6d8ff; }
+.astra-app[data-world="night"] { --ui-accent: #c3d0ff; --world-glow: #9eb5ff; }
+.astra-toolbar { transition: transform .55s var(--ease), opacity .35s ease; }
+.toolbar-actions .round-control { border-color: var(--ui-stroke); box-shadow: inset 0 1px 0 var(--ui-highlight), 0 5px 18px #00000018; }
+.toolbar-actions .round-control:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 3px; }
+.screen-intro p, .explore-note, .you-intro p { color: #f4f8f5d9; }
+.mood-filter button { min-height: 39px; border-color: #ffffff20; background: #ffffff08; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: transform .3s var(--ease), background .3s ease, border-color .3s ease; }
+.mood-filter button[aria-pressed=true] { box-shadow: inset 0 1px 0 #ffffff38, 0 5px 16px #0000001c; }
+.reel-controls .round-control { border: 1px solid #ffffff28; background: #ffffff0b; }
+.you-settings { border-color: #ffffff30; box-shadow: inset 0 1px 0 #ffffff24, 0 14px 30px #00000018; }
+.setting-row:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: -3px; border-radius: 12px; }
+.astra-toast { border-color: #ffffff38; box-shadow: inset 0 1px 0 #ffffff28, 0 12px 28px #00000022; }
+@media (hover: hover) {
+  .toolbar-actions .round-control:hover { border-color: #ffffff70; box-shadow: inset 0 1px 0 #ffffff42, 0 8px 22px #00000024; }
+  .mood-filter button:hover { transform: translateY(-2px); border-color: #ffffff48; background: #ffffff14; }
+  .reel-controls .round-control:hover { background: #ffffff18; }
+}
+.world-caption>span{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:26px;padding:2px 0;min-height:35px}
+.astra-brand>span{display:none!important}
+.weather-loading-sky{position:absolute;inset:0;background:linear-gradient(180deg,#0a0a0a,#050505 60%,#000000)}
+.astra-app .world-autumn .world-light{display:none}
+.astra-app .world-autumn .world-tint{background:#72879222}
+.astra-app .world-stage::after,.astra-app .world-grass{display:none}
+
+/* ════════════════════════════════════════════════════
+   NEXT-LEVEL SHELL — island, toolbar, cards, depth
+   ════════════════════════════════════════════════════ */
+
+/* ── Nav island: thicker glass, world-tinted glow ── */
+.astra-island {
+  height: 72px;
+  border-color: color-mix(in srgb, var(--ui-accent, #f3e9d0) 30%, #ffffff55);
+  background: linear-gradient(
+    148deg,
+    color-mix(in srgb, var(--ui-accent, #f3e9d0) 8%, #ffffff1a) 0%,
+    #ffffff07 50%,
+    #162b32cc 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 color-mix(in srgb, var(--ui-accent, #fffbe8) 35%, #ffffff44),
+    0 16px 40px #00000032,
+    0 0 0 0.5px #ffffff14;
+  backdrop-filter: blur(32px) saturate(1.4);
+  -webkit-backdrop-filter: blur(32px) saturate(1.4);
+}
+.astra-island button {
+  gap: 6px;
+  min-height: 60px;
+}
+.astra-island button > span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #e8eeecaa;
+}
+.astra-island button[aria-current] > span {
+  color: color-mix(in srgb, var(--ui-accent, #fffdf3) 90%, #fff);
+}
+.astra-island button[aria-current] svg {
+  color: var(--ui-accent, #fffdf3);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ui-accent, #f9e8ae) 65%, transparent));
+  transform: translateY(-2px);
+}
+.astra-island button[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 22%; right: 22%;
+  bottom: 6px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-accent, #f9e8ae) 90%, #fff);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ui-accent, #f9e8ae) 70%, transparent),
+              0 0 24px color-mix(in srgb, var(--ui-accent, #f9e8ae) 35%, transparent);
+  opacity: .95;
+}
+.island-selection {
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    color-mix(in srgb, var(--ui-accent, #fffbe8) 22%, transparent) 0%,
+    color-mix(in srgb, var(--ui-accent, #d9f1dc) 5%, transparent) 55%,
+    transparent 80%
+  );
+  box-shadow: inset 0 1px 0 #ffffff1e;
+}
+
+/* ── Toolbar: crisper glass, world-tinted brand ── */
+.astra-toolbar {
+  padding-inline: 0;
+  transition: transform .55s var(--ease), opacity .35s ease;
+}
+.astra-brand {
+  font-size: 25px;
+  letter-spacing: -.5px;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  text-shadow: 0 2px 18px #00000050,
+               0 0 30px color-mix(in srgb, var(--ui-accent, #f3e9d0) 30%, transparent);
+  filter: none;
+}
+.toolbar-actions .round-control {
+  border-color: color-mix(in srgb, var(--ui-accent, #fff) 18%, #ffffff30);
+  background: linear-gradient(
+    148deg,
+    color-mix(in srgb, var(--ui-accent, #fff) 8%, #ffffff18) 0%,
+    #071b224a 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ui-accent, #fff) 18%, #ffffff22),
+    0 8px 24px #00000024;
+}
+.toolbar-actions .round-control:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 3px;
+}
+
+/* ── Round controls across the app ── */
+.astra-app .round-control {
+  border-color: #ffffff2e;
+  background: linear-gradient(148deg, #ffffff14, #0a202640);
+  box-shadow: inset 0 1px 0 #ffffff1e, 0 6px 18px #00000018;
+}
+
+/* ── Screen backgrounds: richer depth ── */
+.astra-app .explore-screen {
+  background: linear-gradient(
+    #0a181f18,
+    #08141aa8 60%,
+    #06101898
+  );
+}
+.astra-app .you-screen {
+  background: linear-gradient(
+    #0a131618,
+    #071310a0 45%,
+    #070e12b0
+  );
+}
+.astra-app .journal-wrapper,
+.astra-app .focus-wrapper {
+  background-color: #08151a9c;
+}
+
+/* ── You screen settings card ── */
+.you-settings {
+  border-color: color-mix(in srgb, var(--ui-accent, #f3e9d0) 14%, #ffffff28);
+  background: linear-gradient(
+    148deg,
+    color-mix(in srgb, var(--ui-accent, #f3e9d0) 5%, #ffffff18) 0%,
+    #ffffff06 50%,
+    #17282bcc 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 color-mix(in srgb, var(--ui-accent, #fffbe8) 25%, #ffffff24),
+    0 16px 36px #00000020;
+  backdrop-filter: blur(28px) saturate(1.3);
+  -webkit-backdrop-filter: blur(28px) saturate(1.3);
+}
+.setting-row:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+.toggle.is-on {
+  background: color-mix(in srgb, var(--ui-accent, #cedac9) 24%, #ffffff10);
+  border-color: color-mix(in srgb, var(--ui-accent, #e6efda) 55%, #ffffff30);
+}
+.toggle.is-on i {
+  background: color-mix(in srgb, var(--ui-accent, #f8f6dd) 85%, #fff);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ui-accent, #ffe8a0) 40%, transparent);
+}
+
+/* ── Toast ── */
+.astra-toast {
+  border-color: color-mix(in srgb, var(--ui-accent, #e4f4f2) 22%, #ffffff30);
+  background: linear-gradient(135deg, #ffffff14, #ffffff06), #112221ec;
+  box-shadow: inset 0 1px 0 #ffffff28, 0 14px 32px #00000024;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+/* ── Explore world cards ── */
+.world-stop {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ui-accent, #fff) 14%, #ffffff28),
+    0 12px 32px #00000028;
+}
+.world-stop-text strong {
+  text-shadow: 0 2px 20px #03101780;
+}
+
+/* ── Stats numbers in You screen ── */
+.you-stats strong {
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--ui-accent, #f3e9d0) 40%, transparent);
+}
+
+/* ── Hover ── */
+@media (hover: hover) {
+  .astra-island button:hover {
+    color: #fffdf5;
+    transform: translateY(-2px);
+  }
+  .astra-island button:hover svg {
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ui-accent, #f9e8ae) 40%, transparent));
+  }
+  .toolbar-actions .round-control:hover {
+    border-color: color-mix(in srgb, var(--ui-accent, #fff) 30%, #ffffff55);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--ui-accent, #fff) 28%, #ffffff38),
+      0 10px 28px #00000028;
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astra-island button { transform: none !important; }
+}
+
+/* Responsive iPhone frame: preserve the 430×932 device ratio and avoid
+   browser chrome causing the shell to jump or overflow. */
+@supports (height: 100svh) {
+  :root {
+    --phone-height: min(932px, calc(100svh - 32px));
+    --phone-width: min(430px, calc((100svh - 32px) * .4615));
+  }
+
+  .astra-desktop {
+    height: 100svh;
+    min-height: 100svh;
+  }
+
+  .astra-app {
+    max-width: calc(100svw - 32px);
+    max-height: calc(100svh - 32px);
+  }
+}
+
+@supports (height: 100svh) and (width: 100svw) {
+  @media (max-width: 600px) {
+    html, body, #root {
+      width: 100svw;
+      height: 100svh;
+      min-height: 100svh;
+    }
+
+    .astra-desktop {
+      width: 100svw;
+      height: 100svh;
+      min-height: 100svh;
+      display: block;
+    }
+
+    .astra-app {
+      width: 100svw;
+      max-width: none;
+      height: 100svh;
+      min-height: 100svh;
+      max-height: none;
+      min-width: 0;
+      border-radius: 0;
+    }
+  }
+}
+
+/* Smooth, tactile screen changes give the app a more alive iPhone feel. */
+.astra-screen:not([hidden]){animation:screen-arrive .48s cubic-bezier(.18,.85,.25,1) both}
+.astra-island .island-selection{transition:transform .55s cubic-bezier(.18,.85,.25,1),background .35s ease}
+.astra-island button svg{transition:transform .38s cubic-bezier(.18,.85,.25,1),filter .38s ease}
+.astra-island button[aria-current] svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--ui-accent) 65%,transparent));animation:nav-icon-arrive .45s cubic-bezier(.18,.85,.25,1) both}
+.round-control:active,.setting-row:active{transform:scale(.97)}
+@keyframes screen-arrive{from{opacity:0;transform:translateY(9px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes nav-icon-arrive{0%{transform:translateY(2px) scale(.85)}65%{transform:translateY(-2px) scale(1.12)}100%{transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.astra-screen:not([hidden]),.astra-island button[aria-current] svg{animation:none!important}}
+
+/* Brand-led opening moment, shared by the browser preview and iPhone shell. */
+.weather-launch{position:absolute;z-index:80;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1a1a1a 0%,#0d0d0d 48%,#000000 100%);color:#f7fcff;animation:launch-screen-exit .45s .98s ease-in both;pointer-events:none}
+.weather-launch::before,.weather-launch::after{content:"";position:absolute;inset:-25%;border:1px solid #ffffff0e;border-radius:50%;animation:launch-orbit 12s ease-in-out infinite alternate}
+.weather-launch::after{inset:-10% 12%;border-color:#ffffff08;animation-duration:16s;animation-direction:alternate-reverse}
+.weather-launch-aura{position:absolute;width:min(76vw,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffffff18 0%,#ffffff08 38%,transparent 70%);filter:blur(8px);animation:launch-aura 2.4s ease-in-out infinite alternate}
+.weather-launch-mark{position:relative;width:clamp(116px,36vw,164px);aspect-ratio:1;border-radius:30%;overflow:hidden;box-shadow:0 18px 58px #031c3f55,0 0 46px #d9f8ff30;animation:launch-icon-in .86s cubic-bezier(.17,.89,.32,1.28) both}
+.weather-launch-mark img{display:block;width:100%;height:100%;object-fit:cover}
+.weather-launch-title{position:relative;margin-top:27px;font-family:var(--font-display);font-size:38px;line-height:1;letter-spacing:.1px;text-shadow:0 3px 20px #06244e70;animation:launch-words-in .58s .22s both}
+.weather-launch>small{position:relative;margin-top:12px;font-size:8px;letter-spacing:2.2px;color:#e0f5ffc7;animation:launch-words-in .58s .34s both}
+.weather-launch-progress{position:relative;width:43px;height:2px;margin-top:27px;overflow:hidden;border-radius:2px;background:#ffffff35;animation:launch-words-in .5s .3s both}
+.weather-launch-progress i{display:block;width:40%;height:100%;border-radius:inherit;background:#fff;animation:launch-progress .95s .2s ease-in-out infinite alternate}
+@keyframes launch-screen-exit{to{opacity:0;visibility:hidden;transform:scale(1.025)}}
+@keyframes launch-icon-in{0%{opacity:0;transform:translateY(19px) scale(.72) rotate(-8deg);filter:blur(9px)}72%{opacity:1;filter:blur(0);transform:translateY(-3px) scale(1.035) rotate(1deg)}100%{transform:none}}
+@keyframes launch-words-in{from{opacity:0;transform:translateY(9px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes launch-aura{from{transform:scale(.84);opacity:.58}to{transform:scale(1.12);opacity:1}}
+@keyframes launch-orbit{from{transform:rotate(-10deg) scale(.96)}to{transform:rotate(11deg) scale(1.04)}}
+@keyframes launch-progress{from{transform:translateX(-8%);opacity:.65}to{transform:translateX(165%);opacity:1}}
+@media(prefers-reduced-motion:reduce){.weather-launch,.weather-launch::before,.weather-launch::after,.weather-launch-aura,.weather-launch-mark,.weather-launch-title,.weather-launch>small,.weather-launch-progress,.weather-launch-progress i{animation:none!important}.weather-launch{opacity:0;visibility:hidden;transition:opacity .2s ease}}
+

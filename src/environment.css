@@ -1,0 +1,87 @@
+.environment{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;background:#172626;isolation:isolate;z-index:0;--scene-warmth:#bf824720;--scene-glass:#34322b66;--accent:#e9d8b7}
+.world-stage{position:absolute;inset:0;width:100%;height:100%;transform:translate3d(var(--camera-x,0px),calc(var(--camera-y,0px) + var(--scroll-camera,0px)),0);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.world-image,.world-foliage,.world-foliage img,.world-tint,.world-shade{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:100%;min-height:100%;object-fit:cover;object-position:center center}
+.world-arriving{animation:world-arrive 1.8s ease both}.world-foliage{transform-origin:50% 0%;mask-image:linear-gradient(#000,transparent 31%),radial-gradient(ellipse 20% 23% at 1% 96%,#000,transparent);animation:branch-sway 8s ease-in-out infinite alternate;opacity:.62}
+.world-summer .world-foliage,.world-winter .world-foliage{mask-image:radial-gradient(ellipse 35% 52% at 100% 0,#000,transparent 86%)}
+.world-night .world-foliage{display:none}.world-clouds{position:absolute;top:8%;left:-65%;height:24%;width:155%;background:radial-gradient(ellipse at 30% 60%,#e4edf1aa,transparent 29%),radial-gradient(ellipse at 55% 48%,#e4eef1aa,transparent 32%);filter:blur(17px);opacity:.13;animation:cloud-drift 90s linear infinite}
+.clouds-far{top:30%;height:12%;opacity:.12;animation-direction:reverse;animation-duration:130s;animation-delay:-60s}.world-rain .world-clouds{opacity:.26}.world-night .world-clouds{opacity:.05}
+.world-mist{position:absolute;left:-30%;width:160%;top:38%;height:25%;background:radial-gradient(ellipse at 33% 50%,#d8e5e28c,transparent 45%),radial-gradient(ellipse at 70% 48%,#cce2e459,transparent 49%);filter:blur(15px);opacity:0;animation:mist-drift 26s ease-in-out infinite alternate}
+.mist-front{top:68%;height:20%;animation-duration:34s;animation-direction:alternate-reverse}.world-rain .world-mist{opacity:.6}.world-winter .mist-back{opacity:.27}.world-spring .mist-back{opacity:.12}
+.world-reflection{position:absolute;top:43%;left:15%;width:60%;height:14%;background:repeating-linear-gradient(176deg,transparent 0 8px,#eff4e51d 10px 11px,transparent 13px 22px);mask-image:radial-gradient(ellipse,#0008,transparent 64%);animation:water-drift 7s ease-in-out infinite alternate;opacity:.22}.world-winter .world-reflection,.world-night .world-reflection{opacity:.05}
+.world-light{position:absolute;inset:0;background:radial-gradient(ellipse at 15% 28%,#ffe1a12b,transparent 57%);mix-blend-mode:screen;animation:light-drift 12s ease-in-out infinite alternate}
+.world-rain .world-light,.world-night .world-light{opacity:.12}.world-aurora{position:absolute;inset:0;background:radial-gradient(ellipse 55% 26% at 25% 20%,#41d1c336,transparent),radial-gradient(ellipse 65% 23% at 75% 12%,#8872b63b,transparent);opacity:0;mix-blend-mode:screen;animation:aurora-drift 17s ease-in-out infinite alternate}
+.world-night .world-aurora{opacity:.55}.world-stage canvas{position:absolute;inset:0;width:100%;height:100%}.world-tint{background:var(--scene-warmth);mix-blend-mode:soft-light;transition:background 1.8s ease}
+.world-shade{background:linear-gradient(180deg,#050d1032 0%,#040d1008 28%,transparent 54%,#07101108 66%,#02070862 92%,#0207088e 100%);transition:background 1.4s ease}
+.tone-sol{--scene-warmth:#ffa3424f}.tone-luna{--scene-warmth:#14377c99}.tone-mist{--scene-warmth:#c8d6d983}.tone-forest{--scene-warmth:#143b2399}.tone-aurora{--scene-warmth:#6c4ea956}.tone-mist .world-mist{opacity:.6}.tone-luna .world-shade{background:linear-gradient(#060f2c5e,#050e2640 50%,#040919c9)}.tone-aurora .world-aurora{opacity:.85}.tone-forest .world-light{opacity:.3}.tone-sol .world-light{opacity:1}.tone-mist .world-clouds{animation-duration:160s}
+.environment-still *{animation-play-state:paused!important;transition:none!important}.environment-still .world-arriving{animation:none}.environment-still .world-stage{transform:none}
+@keyframes world-arrive{from{opacity:0}to{opacity:1}}@keyframes branch-sway{from{transform:rotate(-.18deg) skewX(-.1deg)}to{transform:rotate(.25deg) skewX(.12deg)}}@keyframes cloud-drift{from{transform:translateX(0)}to{transform:translateX(90%)}}@keyframes mist-drift{from{transform:translate3d(-5%,0,0) scaleX(.94)}to{transform:translate3d(10%,3%,0) scaleX(1.12)}}@keyframes water-drift{from{transform:translateX(-1.5%) scaleY(.98)}to{transform:translateX(1.5%) scaleY(1.06)}}@keyframes light-drift{from{transform:translate(-2%,0);filter:brightness(.8)}to{transform:translate(2%,3%);filter:brightness(1.15)}}@keyframes aurora-drift{from{transform:rotate(-7deg) scale(1);filter:hue-rotate(0deg)}to{transform:rotate(6deg) scale(1.15);filter:hue-rotate(20deg)}}
+@media(prefers-reduced-motion:reduce){.environment *{animation:none!important;transition:none!important}.world-stage{transform:none}}
+.world-stage::after{content:"";position:absolute;z-index:2;left:-8%;right:-8%;bottom:-2%;height:25%;opacity:.5;pointer-events:none;background:repeating-linear-gradient(78deg,transparent 0 7px,#183b2caa 7px 8px,transparent 8px 15px),repeating-linear-gradient(102deg,transparent 0 11px,#92a56b66 11px 12px,transparent 12px 21px);mask-image:linear-gradient(transparent 0%,#000 42%,#000 100%);transform-origin:50% 100%;animation:grass-sway 3.8s ease-in-out infinite alternate}
+.world-winter .world-stage::after{opacity:.16}.world-night .world-stage::after{opacity:.22}.world-rain .world-stage::after{opacity:.7}
+@keyframes grass-sway{from{transform:skewX(-1.8deg) translateX(-1%)}to{transform:skewX(2.4deg) translateX(1.5%)}}
+@media(prefers-reduced-motion:reduce){.environment .world-stage::after{animation:none}}
+.environment:not(.environment-still) .world-clouds,.environment:not(.environment-still) .world-foliage,.environment:not(.environment-still) .world-mist,.environment:not(.environment-still) .world-reflection,.environment:not(.environment-still) .world-light,.environment:not(.environment-still) .world-aurora,.environment:not(.environment-still) .world-stage::after{animation-play-state:running!important}
+.world-clouds{opacity:.28!important}.clouds-far{opacity:.18!important}.world-rain .world-clouds{opacity:.42!important}
+.world-grass{position:absolute;z-index:3;left:-12%;right:-12%;bottom:-3%;height:32%;pointer-events:none;transform-origin:50% 100%;background:repeating-linear-gradient(76deg,transparent 0 13px,#5f7d59b8 13px 15px,transparent 15px 28px),repeating-linear-gradient(105deg,transparent 0 19px,#b4bd77a6 19px 21px,transparent 21px 37px);mask-image:linear-gradient(transparent 0%,#000 25%,#000 100%);filter:drop-shadow(0 -3px 7px #07120b66);animation:grass-field 2.9s ease-in-out infinite alternate}.grass-front{bottom:-8%;height:22%;opacity:.75;animation-duration:2.2s;animation-direction:alternate-reverse}.world-winter .world-grass{opacity:.2}.world-night .world-grass{opacity:.28}.world-rain .world-grass{opacity:.85}
+@keyframes grass-field{from{transform:skewX(-3deg) translate3d(-1.8%,0,0)}to{transform:skewX(4deg) translate3d(2.5%,0,0)}}
+@media(prefers-reduced-motion:reduce){.environment .world-grass{animation:none}}
+.world-grass{height:17%;opacity:.28;background:repeating-linear-gradient(78deg,transparent 0 17px,#6f8764a0 17px 18px,transparent 18px 36px),repeating-linear-gradient(104deg,transparent 0 24px,#b6bd7b75 24px 25px,transparent 25px 45px)}.grass-front{height:12%;opacity:.38}.world-rain .world-grass{opacity:.48}.world-winter .world-grass{opacity:.12}.world-night .world-grass{opacity:.16}
+.world-clouds{z-index:1!important;top:3%!important;left:-72%!important;width:165%!important;height:31%!important;opacity:.46!important;filter:blur(18px)!important;mix-blend-mode:screen;background:radial-gradient(ellipse 18% 42% at 14% 62%,#f8fbf6e8,transparent 70%),radial-gradient(ellipse 28% 55% at 34% 48%,#eef6f3ed,transparent 71%),radial-gradient(ellipse 20% 48% at 57% 62%,#ffffffd9,transparent 70%),radial-gradient(ellipse 30% 50% at 78% 44%,#eaf3f2d9,transparent 71%)!important;animation:cloud-drift-visible 38s linear infinite!important}.clouds-far{z-index:0!important;top:23%!important;height:20%!important;opacity:.27!important;filter:blur(24px)!important;animation-duration:61s!important;animation-direction:reverse!important}.world-rain .world-clouds{opacity:.62!important}.world-night .world-clouds{opacity:.18!important}
+@keyframes cloud-drift-visible{from{transform:translate3d(0,0,0)}50%{transform:translate3d(30%,2%,0)}to{transform:translate3d(70%,0,0)}}
+.world-previous.has-new-weather{opacity:0!important}.world-arriving{animation:weather-background-ready .5s ease both!important}
+@keyframes weather-background-ready{from{opacity:0}to{opacity:1}}
+.world-foliage{animation-duration:var(--wind-seconds,8s)}
+.world-clouds{animation-direction:alternate!important;animation-delay:-14s!important}
+.clouds-far{animation-direction:alternate-reverse!important;animation-delay:-28s!important}
+.environment-still .world-clouds,.environment-still .world-foliage{animation-play-state:paused!important}
+
+/* Weather-specific atmosphere strength. The photographic worlds already carry
+   their real sky; these layers add motion without repainting every condition
+   with the same bright cloud veil. */
+.world-spring .world-clouds{opacity:.08!important}
+.world-summer .world-clouds{opacity:.38!important}
+.world-autumn .world-clouds{opacity:.55!important}
+.world-rain .world-clouds{opacity:.66!important}
+.world-winter .world-clouds{opacity:.32!important}
+.world-night .world-clouds{opacity:.12!important}
+.world-night:not(.tone-aurora) .world-aurora{opacity:0}
+
+/* Portrait source art already matches the phone canvas; fill it edge to edge. */
+.astra-app .world-image{object-fit:cover;object-position:50% 50%}
+
+/* Keep the photographic weather scene readable behind the glass UI.  The
+   forecast cards provide their own contrast, so the global scene veil should
+   never crush the image into a near-black silhouette (especially at night). */
+.astra-app .world-shade{
+  background:linear-gradient(180deg,#050d1018 0%,#040d1004 30%,transparent 58%,#07101106 72%,#02070832 100%) !important;
+}
+.astra-app .tone-luna .world-shade,
+.astra-app .world-night .world-shade{
+  background:linear-gradient(180deg,#050b1c20 0%,#0711260a 42%,#02071438 100%) !important;
+}
+.astra-app .world-tint{opacity:.42;}
+.astra-app .world-night .world-tint{opacity:.26;}
+.astra-app .world-image{filter:brightness(1.16) saturate(1.04) contrast(1.02);}
+.astra-app .world-night .world-image{filter:brightness(1.38) saturate(1.08) contrast(1.04);}
+.astra-app .world-night .world-clouds{display:none;}
+.astra-app .world-night .world-reflection{
+  top:59%;left:52%;width:34%;height:34%;opacity:.3;
+  background:repeating-linear-gradient(178deg,transparent 0 8px,#dcecff55 9px 10px,transparent 12px 19px);
+  mask-image:radial-gradient(ellipse,#0009,transparent 70%);
+  animation:night-lake-shimmer 6s ease-in-out infinite alternate;
+}
+/* A deliberate phone shake briefly moves only the weather world beneath the UI. */
+.environment.weather-shake .world-stage{animation:weather-shake-scene 620ms cubic-bezier(.2,.8,.25,1) both;will-change:transform}
+@keyframes weather-shake-scene{
+  0%{transform:translate3d(var(--camera-x,0px),calc(var(--camera-y,0px) + var(--scroll-camera,0px)),0) scale(1)}
+  18%{transform:translate3d(calc(var(--camera-x,0px) - 12px),calc(var(--camera-y,0px) + var(--scroll-camera,0px) + 5px),0) scale(1.035)}
+  38%{transform:translate3d(calc(var(--camera-x,0px) + 10px),calc(var(--camera-y,0px) + var(--scroll-camera,0px) - 4px),0) scale(1.035)}
+  58%{transform:translate3d(calc(var(--camera-x,0px) - 6px),calc(var(--camera-y,0px) + var(--scroll-camera,0px) + 2px),0) scale(1.022)}
+  78%{transform:translate3d(calc(var(--camera-x,0px) + 3px),calc(var(--camera-y,0px) + var(--scroll-camera,0px) - 1px),0) scale(1.01)}
+  100%{transform:translate3d(var(--camera-x,0px),calc(var(--camera-y,0px) + var(--scroll-camera,0px)),0) scale(1)}
+}
+@keyframes night-lake-shimmer{
+  from{transform:translateX(-1%) scaleX(.92);opacity:.14;}
+  to{transform:translateX(1%) scaleX(1.06);opacity:.32;}
+}
+@media(prefers-reduced-motion:reduce){.astra-app .world-night .world-reflection{animation:none;}}
